@@ -1,0 +1,12 @@
+.lake/
+*.olean
+*.ilean
+*.trace
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+.env
+*.tar*
+*.zip

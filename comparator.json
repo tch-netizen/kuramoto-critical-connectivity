@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "KuramotoVerification.criticalConnectivity_eq",
+    "KuramotoVerification.universalSynchronization_iff_critical_le",
+    "KuramotoVerification.nonsynchronousLocalMinimumExists_lt_mu0",
+    "KuramotoVerification.universalSynchronization_at_critical",
+    "KuramotoVerification.mu0_unique_root",
+    "KuramotoVerification.threshold_spec"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

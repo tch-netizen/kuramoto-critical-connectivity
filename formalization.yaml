@@ -1,0 +1,85 @@
+version: "v0.4"
+project:
+  name: "The exact critical connectivity for local minima of the Kuramoto energy"
+  description: >-
+    For finite simple graphs of identical oscillators, a minimum degree of at
+    least mu_0 times the number of other vertices forces every local minimum
+    to be synchronous. The constant is an isolated root of a degree-eight
+    polynomial. A finite graph with a nonsynchronous minimum exists at every
+    smaller proposed threshold.
+  authors: ["Ting-Chun Huang"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Ting-Chun Huang"]
+classification:
+  arxiv: ["math.CO", "math.DS", "nlin.AO"]
+  msc2020: ["05C35", "37N20"]
+sources:
+  - title: "Exact threshold for the local-minimum version of Kuramoto synchronization"
+    type: original-proof
+    relationship: other
+    note: "The formalization proves the matching upper bound and the equality."
+  - title: "Beyond 11/16: Dense Kuramoto networks that resist synchrony"
+    authors: ["Kevin P. O'Keeffe"]
+    id: "arXiv:2610.21271"
+    type: preprint
+    location: "https://arxiv.org/abs/2610.21271"
+    relationship: background
+    note: "Seven-cluster lower bound and its algebraic value."
+    author_endorsement: not-contacted
+  - title: "Below 3/4: The critical connectivity of Kuramoto networks is at most 0.717"
+    authors: ["Kevin P. O'Keeffe"]
+    id: "arXiv:2611.40684"
+    type: preprint
+    location: "https://arxiv.org/abs/2611.40684"
+    relationship: background
+    note: "Static formulation and prior upper bound."
+    author_endorsement: not-contacted
+  - title: "Below 3/4: Kuramoto networks with connectivity 0.717 are globally synchronizing"
+    authors: ["Kevin P. O'Keeffe"]
+    id: "arXiv:2612.02130"
+    type: preprint
+    location: "https://arxiv.org/abs/2612.02130"
+    relationship: background
+    note: "Separate result about the dynamical threshold."
+    author_endorsement: not-contacted
+related_formalizations: []
+status:
+  scope: >-
+    Static local minima on simple undirected unweighted graphs with at least
+    two vertices, including degenerate minima. No result on basins of attraction.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: autonomous
+      models: ["OpenAI Codex"]
+      framework: "Codex"
+      tool_setup: "Numerical searches, symbolic checking, Lean 4.19.0 and pinned Mathlib."
+      cost:
+        wall_time: "Total not tracked. The full clean verification took about 5 hours 15 minutes."
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "The director specified the question, verification requirements and review stages."
+  spend_usd: "not tracked"
+  notes: "Ting-Chun Huang directed the research. Codex generated the mathematics and Lean code."
+fidelity:
+  divergences: "The prior static bounds are sharpened to equality. The dynamical question is outside the formalization."
+review:
+  status: "AI statement audit and local Lean verification"
+  reviewers: ["OpenAI Codex"]
+  notes: "A fresh AI reviewer checked the original statement and non-circularity. No external peer review is claimed."
+alignment:
+  namespace: "KuramotoVerification"
+  statements:
+    - source: "Exact threshold and both directions"
+      lean: "KuramotoVerification.threshold_spec"
+      module: "Solution"
+      status: proved
+      note: "One algebraic root and explicit universal and existential consequences."
+    - source: "Attainment at equality"
+      lean: "KuramotoVerification.universalSynchronization_at_critical"
+      module: "Solution"
+      status: proved
+      note: "Includes equality in the degree condition."
+acknowledgements: "Kevin P. O'Keeffe for the lower construction, and the Lean and Mathlib communities."

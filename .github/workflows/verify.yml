@@ -1,0 +1,271 @@
+name: Verify the Kuramoto threshold
+on:
+  workflow_dispatch:
+  push:
+permissions:
+  contents: read
+
+jobs:
+  part1:
+    name: Round12Exact (1/8)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check both SHA-256 manifests and scan the Lean sources
+        run: python3 scripts/verify.py --hashes-only
+      - name: Install Lean and check the pinned Mathlib cache
+        run: bash scripts/ci-setup.sh
+      - name: Share Mathlib dependency archives with subsequent jobs
+        uses: actions/upload-artifact@v7
+        with:
+          name: mathlib-archives
+          path: .lake/mathlib-cache/*.ltar
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 2
+          compression-level: 0
+      - name: Verify sources and compile stage 1
+        run: python3 scripts/verify.py --stage 1 --jobs 2
+      - uses: actions/upload-artifact@v7
+        with:
+          name: checked-1
+          path: .lake/verification/objects/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 2
+          compression-level: 3
+
+  part2:
+    name: Round12Exact (2/8)
+    needs: part1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Restore this run's Mathlib dependency archives
+        uses: actions/download-artifact@v8
+        with:
+          name: mathlib-archives
+          path: .lake/mathlib-cache/
+      - name: Check both SHA-256 manifests and scan the Lean sources
+        run: python3 scripts/verify.py --hashes-only
+      - name: Install Lean and check the pinned Mathlib cache
+        run: bash scripts/ci-setup.sh
+      - uses: actions/download-artifact@v8
+        with:
+          name: checked-1
+          path: .lake/verification/objects/
+      - name: Verify sources and compile stage 2
+        run: python3 scripts/verify.py --stage 2 --jobs 2
+      - uses: actions/upload-artifact@v7
+        with:
+          name: checked-2
+          path: .lake/verification/objects/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 2
+          compression-level: 3
+
+  part3:
+    name: Round12Exact (3/8)
+    needs: part2
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Restore this run's Mathlib dependency archives
+        uses: actions/download-artifact@v8
+        with:
+          name: mathlib-archives
+          path: .lake/mathlib-cache/
+      - name: Check both SHA-256 manifests and scan the Lean sources
+        run: python3 scripts/verify.py --hashes-only
+      - name: Install Lean and check the pinned Mathlib cache
+        run: bash scripts/ci-setup.sh
+      - uses: actions/download-artifact@v8
+        with:
+          name: checked-2
+          path: .lake/verification/objects/
+      - name: Verify sources and compile stage 3
+        run: python3 scripts/verify.py --stage 3 --jobs 2
+      - uses: actions/upload-artifact@v7
+        with:
+          name: checked-3
+          path: .lake/verification/objects/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 2
+          compression-level: 3
+
+  part4:
+    name: Round12Exact (4/8)
+    needs: part3
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Restore this run's Mathlib dependency archives
+        uses: actions/download-artifact@v8
+        with:
+          name: mathlib-archives
+          path: .lake/mathlib-cache/
+      - name: Check both SHA-256 manifests and scan the Lean sources
+        run: python3 scripts/verify.py --hashes-only
+      - name: Install Lean and check the pinned Mathlib cache
+        run: bash scripts/ci-setup.sh
+      - uses: actions/download-artifact@v8
+        with:
+          name: checked-3
+          path: .lake/verification/objects/
+      - name: Verify sources and compile stage 4
+        run: python3 scripts/verify.py --stage 4 --jobs 2
+      - uses: actions/upload-artifact@v7
+        with:
+          name: checked-4
+          path: .lake/verification/objects/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 2
+          compression-level: 3
+
+  part5:
+    name: Round12Exact (5/8)
+    needs: part4
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Restore this run's Mathlib dependency archives
+        uses: actions/download-artifact@v8
+        with:
+          name: mathlib-archives
+          path: .lake/mathlib-cache/
+      - name: Check both SHA-256 manifests and scan the Lean sources
+        run: python3 scripts/verify.py --hashes-only
+      - name: Install Lean and check the pinned Mathlib cache
+        run: bash scripts/ci-setup.sh
+      - uses: actions/download-artifact@v8
+        with:
+          name: checked-4
+          path: .lake/verification/objects/
+      - name: Verify sources and compile stage 5
+        run: python3 scripts/verify.py --stage 5 --jobs 2
+      - uses: actions/upload-artifact@v7
+        with:
+          name: checked-5
+          path: .lake/verification/objects/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 2
+          compression-level: 3
+
+  part6:
+    name: Round12Exact (6/8)
+    needs: part5
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Restore this run's Mathlib dependency archives
+        uses: actions/download-artifact@v8
+        with:
+          name: mathlib-archives
+          path: .lake/mathlib-cache/
+      - name: Check both SHA-256 manifests and scan the Lean sources
+        run: python3 scripts/verify.py --hashes-only
+      - name: Install Lean and check the pinned Mathlib cache
+        run: bash scripts/ci-setup.sh
+      - uses: actions/download-artifact@v8
+        with:
+          name: checked-5
+          path: .lake/verification/objects/
+      - name: Verify sources and compile stage 6
+        run: python3 scripts/verify.py --stage 6 --jobs 2
+      - uses: actions/upload-artifact@v7
+        with:
+          name: checked-6
+          path: .lake/verification/objects/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 2
+          compression-level: 3
+
+  part7:
+    name: Round12Exact (7/8)
+    needs: part6
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Restore this run's Mathlib dependency archives
+        uses: actions/download-artifact@v8
+        with:
+          name: mathlib-archives
+          path: .lake/mathlib-cache/
+      - name: Check both SHA-256 manifests and scan the Lean sources
+        run: python3 scripts/verify.py --hashes-only
+      - name: Install Lean and check the pinned Mathlib cache
+        run: bash scripts/ci-setup.sh
+      - uses: actions/download-artifact@v8
+        with:
+          name: checked-6
+          path: .lake/verification/objects/
+      - name: Verify sources and compile stage 7
+        run: python3 scripts/verify.py --stage 7 --jobs 2
+      - uses: actions/upload-artifact@v7
+        with:
+          name: checked-7
+          path: .lake/verification/objects/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 2
+          compression-level: 3
+
+  part8:
+    name: Round12Exact (8/8)
+    needs: part7
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Restore this run's Mathlib dependency archives
+        uses: actions/download-artifact@v8
+        with:
+          name: mathlib-archives
+          path: .lake/mathlib-cache/
+      - name: Check both SHA-256 manifests and scan the Lean sources
+        run: python3 scripts/verify.py --hashes-only
+      - name: Install Lean and check the pinned Mathlib cache
+        run: bash scripts/ci-setup.sh
+      - uses: actions/download-artifact@v8
+        with:
+          name: checked-7
+          path: .lake/verification/objects/
+      - name: Build the Lean 4.19.0 kernel replay tool
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth 1 --branch v4.19.0 https://github.com/leanprover/lean4checker.git "$RUNNER_TEMP/checker"
+          cd "$RUNNER_TEMP/checker"
+          test "$(git rev-parse HEAD)" = e11f65c651edd58d68ba260015d2bfde5102cd7f
+          lake build lean4checker
+      - name: Finish Round12Exact, check the headlines and replay the final modules
+        run: python3 scripts/verify.py --stage 8 --jobs 2 --checker "$RUNNER_TEMP/checker/.lake/build/bin/lean4checker"
+      - name: Record the checked statement
+        run: cat .lake/verification/probe.txt >> "$GITHUB_STEP_SUMMARY"
