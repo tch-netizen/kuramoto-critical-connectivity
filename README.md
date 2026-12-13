@@ -24,4 +24,4 @@ lake env python3 -c "import os,json,subprocess as sp; d='.lake/replay'; os.mkdir
 
 ## Attribution
 
-Kevin P. O'Keeffe formulated the problem in the form studied here and introduced the seven-cluster lower-bound construction. See [Beyond 11/16](https://arxiv.org/abs/2610.21271) and [Below 3/4](https://arxiv.org/abs/2611.40684). OpenAI Codex autonomously generated the proof and Lean code under the direction of Ting-Chun Huang. See [CITATION.cff](CITATION.cff) and the [Apache 2.0 license](LICENSE).
+The critical connectivity question has a long history, including work by [Kassabov, Strogatz and Townsend](https://arxiv.org/abs/2105.11406) and [Lepsveridze and Zhang](https://arxiv.org/abs/2608.20010). Kevin P. O'Keeffe introduced the seven-cluster lower-bound construction and the proposed algebraic value. See [Beyond 11/16](https://arxiv.org/abs/2610.21271) and [Below 3/4](https://arxiv.org/abs/2611.40684). OpenAI Codex autonomously generated the proof and Lean code under the direction of Ting-Chun Huang. See [CITATION.cff](CITATION.cff) and the [Apache 2.0 license](LICENSE).
