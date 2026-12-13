@@ -1,0 +1,5 @@
+criticalConnectivity_eq : KuramotoCore.criticalConnectivity = KuramotoCore.S7Explicit.mu0
+'criticalConnectivity_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KuramotoCore.S7Explicit.mu0_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KuramotoCore.S7Explicit.mu0_unique_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KuramotoCore.S7Explicit.canonicalQ_spec' depends on axioms: [propext, Classical.choice, Quot.sound]

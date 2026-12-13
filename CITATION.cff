@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this formal proof using the metadata below."
+title: "The exact critical connectivity for local minima of the Kuramoto energy"
+type: software
+authors:
+  - family-names: Huang
+    given-names: Ting-Chun
+repository-code: "https://github.com/tch-netizen/kuramoto-critical-connectivity"
+license: Apache-2.0
+date-released: 2026-12-13
