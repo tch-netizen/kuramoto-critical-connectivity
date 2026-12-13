@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = 'MANIFEST.sha256'
 EXTRA = 'MANIFEST.phase-b.sha256'
 CORE = '21343b71c362c0e23d6c89249078e1833120ad6ac6cb6796916f7ba670b910ea'
-BASE_HASH = 'ee9bf004baff00279a6af7beabe2bb4eb1c68f62f1b6828b03c2a29539d732d8'
+BASE_HASH = 'ffada325369957dad33c3b85e0fd42d0173c29be671346f4caa3d11236e5b418'
 FORBIDDEN = re.compile(r'\b(sorry|admit|native_decide|implemented_by|extern|unsafe|axiom)\b')
 # Two English verbs in the original docstrings are not tactic invocations.
 COMMENTS = {

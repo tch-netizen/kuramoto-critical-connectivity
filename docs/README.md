@@ -71,7 +71,7 @@ python3 scripts/verify.py --jobs 2
 
 On Windows, `python` can replace `python3`. Allow roughly 7–10 hours for two workers, 16 GB RAM and at least 12 GB free storage. The original three-worker build took about 5 hours 15 minutes. The actual time depends on the machine. Use `--jobs 1` if memory is tight. Use a fresh checkout for each verification. Mathlib cache availability for older versions is discussed by the [Mathlib Initiative](https://leanprover-community.github.io/blog/posts/modernizing-the-mathlib-cache-infrastructure/).
 
-The preserved Lake configuration supplies the dependencies. The driver compiles the actual target `Round12Exact` in topological order. A bare `lake build` would select the older dependency project's default target. Project objects are built in a new directory and hashed. No original project object is a build input. Every module must compile without warnings except for the six expected statement placeholders. The final probe checks the precise type and rejects any change to the list of axioms for each theorem. The [recorded output](../evidence/headlines.txt) includes
+For a Lake-only build, run `lake exe cache get` followed by `lake build Round12Exact`. This compiles the proof library at the default target and prints the original theorem’s axioms. The Python driver additionally verifies manifests, compares statement text and performs the strict axiom audit. It compiles `Round12Exact` and its dependencies in topological order. Project objects are built in a new directory and hashed. No original project object is a build input. Every module must compile without warnings except for the six expected statement placeholders. The final probe checks the precise type and rejects any change to the list of axioms for each theorem. The [recorded output](../evidence/headlines.txt) includes
 
 ```text
 'criticalConnectivity_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -90,7 +90,7 @@ The [CI workflow](../.github/workflows/verify.yml) runs on pushes and manual dis
 
 * [lean/](../lean/) contains the original 1,439 modules. [PROOF_MAP.md](PROOF_MAP.md) gives the main reasoning steps.
 * [scripts/](../scripts/) contains the verification driver, source checks, direct imports and stage boundaries.
-* [MANIFEST.sha256](../MANIFEST.sha256) covers the original proof release, including the standalone verification driver. [MANIFEST.phase-b.sha256](../MANIFEST.phase-b.sha256) covers that first manifest and every addition except itself. Together they cover the full tracked tree except the supplemental manifest.
+* [MANIFEST.sha256](../MANIFEST.sha256) covers the proof library, dependency and build configuration, original evidence, root README and standalone driver. [MANIFEST.phase-b.sha256](../MANIFEST.phase-b.sha256) covers that first manifest and every addition except itself. Together they cover the full tracked tree except the supplemental manifest.
 * [evidence/](../evidence/) includes the original build data and the new [local check record](../evidence/WRAPPER_CHECKS.md).
 * [formalization.yaml](../formalization.yaml) describes authorship, scope and provenance.
 
