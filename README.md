@@ -12,7 +12,9 @@ The theorem is [`criticalConnectivity_eq`](lean/Round12Exact.lean). Its [clean v
 
 ## Dynamical version
 
-The [dynamical proof and verification guide](dynamics/README.md) establish the same threshold and synchronization at the endpoint, conditional on [two general analytic theorems](dynamics/lean/CitedTheorems.lean). Start with the [standalone statement](dynamics/lean/DynamicalChallenge.lean). Run `python3 scripts/verify_dynamics.py --hashes-only` to check both releases or `python3 scripts/verify_dynamics.py --jobs 2` for the full build.
+Kevin P. O'Keeffe placed the dynamical threshold in $[\mu_0,0.717]$ in [arXiv:2612.02130](https://arxiv.org/abs/2612.02130). The [dynamical proof](dynamics/README.md) establishes that the threshold equals $\mu_0$ and that almost every initial condition synchronizes at $\mu_0$ itself, conditional on [two general analytic theorems](dynamics/lean/CitedTheorems.lean).
+
+Start with the [standalone statement](dynamics/lean/DynamicalChallenge.lean). Run `python3 scripts/verify_dynamics.py --hashes-only` to check both releases or `python3 scripts/verify_dynamics.py --jobs 2` for the full build.
 
 ## Verify from source
 

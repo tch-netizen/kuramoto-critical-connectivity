@@ -13,6 +13,10 @@ For every $\tau<\mu_0$, [SevenBasin.lean](lean/SevenBasin.lean) gives a graph wi
 
 [ChallengeMatch.lean](lean/ChallengeMatch.lean) proves by reflexivity (`rfl`) that the definitions and full statement agree with those used in the proof. [DynamicalSolution.lean](lean/DynamicalSolution.lean) applies [the headline theorem](lean/Headline.lean) directly to that statement.
 
+## Relation to prior work
+
+Kevin P. O'Keeffe introduced the seven-cluster construction approaching $\mu_0$ in [arXiv:2610.21271](https://arxiv.org/abs/2610.21271). He obtained the upper bound $0.717$ for local minima in [arXiv:2611.40684](https://arxiv.org/abs/2611.40684) and for almost-everywhere synchronization in [arXiv:2612.02130](https://arxiv.org/abs/2612.02130). In the dynamical proof at $0.717$, each corner of a degenerate square saddle is connected. After removing common rotation, O'Keeffe analyzes three independent corner shifts on a center manifold. At $\mu_0$, a corner can split into several connected components, giving additional neutral directions. We test the third variation in every neutral direction and compare nearby trajectories. This proves that the nonsynchronous square equilibria together have a basin of measure zero on any connected graph.
+
 ## What the proof uses
 
 [CitedTheorems.lean](lean/CitedTheorems.lean) defines two general propositions about analytic gradient flows in finite-dimensional real inner product spaces. [AnalyticOrbit.lean](lean/AnalyticOrbit.lean) uses the gradient inequality to prove convergence. [AnalyticSecants.lean](lean/AnalyticSecants.lean) uses the limiting-secant theorem to control the direction of approach to an equilibrium. [PhaseLift.lean](lean/PhaseLift.lean) lifts the exceptional null set from mean-zero coordinates to the full phase space. See the [premise audit](PREMISES_AUDIT.md) and [adversarial review](ADVERSARIAL_REVIEW.md) for the comparison with the literature and the scope of the formal proof.
