@@ -25,41 +25,10 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 def inputs():
-    if (ROOT / 'Challenge.lean').exists() or (ROOT / 'MANIFEST.phase-b.sha256').exists():
-        from integrity import audit
-        audit()
-    files = (ROOT / 'MANIFEST.sha256').read_text(encoding='utf-8').splitlines()
-    listing = {s[66:]: s[:64] for s in files}
-    check(len(files) == len(listing) == 1451, 'Manifest length')
-    check(listing['lean/KuramotoCore.lean'] ==
-          '21343b71c362c0e23d6c89249078e1833120ad6ac6cb6796916f7ba670b910ea', 'Frozen core')
-    for path, expected in listing.items():
-        check(digest(ROOT / path) == expected, 'SHA-256: '+path)
-    order = read(ROOT / 'evidence' / 'summary.json')['completed_modules']
-    modules = set(order)
-    check(len(order) == len(modules) == 1439 and order[-1] == TARGET, 'Module inventory')
-    check({p.name for p in SRC.glob('*.lean')} == {m+'.lean' for m in order}, 'Source inventory')
-    deps = {}
-    for m in order:
-        text = (SRC / (m+'.lean')).read_text(encoding='utf8')
-        deps[m] = [x for x in re.findall(r'^import\s+([A-Za-z0-9_.]+)',text,re.M) if x in modules]
-    if (HERE / 'deps.json').is_file():
-        schedule = read(HERE / 'deps.json')
-        check(schedule == deps, 'Import graph')
-        deps = schedule
-    seen = set()
-    for name, refs in deps.items():
-        check(name.isidentifier() and set(refs) <= seen, 'Dependency order: '+name)
-        path = 'lean/'+name+'.lean'
-        check(digest(ROOT / path) == listing[path], 'Source SHA-256: '+path)
-        seen.add(name)
-    needed = {TARGET}
-    for name in reversed(deps):
-        if name in needed:
-            needed.update(deps[name])
-    check(needed == seen and len(seen) == 1439, 'Incomplete target closure')
-    print('PASS: 1439 source hashes, target '+TARGET, flush=True)
-    return deps
+    # The unchanged static validator checks the exact pre-extension tree.
+    # Current files and the Git inventory are checked by the overlay audit.
+    from verify_dynamics import release_inputs
+    return release_inputs()
 
 def env_for(packages):
     pkg_paths = []

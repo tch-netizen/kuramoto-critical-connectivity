@@ -2,13 +2,17 @@
 
 [![Verify the Kuramoto threshold](https://github.com/tch-netizen/kuramoto-critical-connectivity/actions/workflows/verify.yml/badge.svg)](https://github.com/tch-netizen/kuramoto-critical-connectivity/actions/workflows/verify.yml)
 
-On any finite simple graph on $n\ge 2$ vertices, minimum degree at least $\mu_0(n-1)$ forces every local minimum of the homogeneous Kuramoto energy to have equal phases modulo $2\pi$. Here $\mu_0=0.69290770636958636\ldots$ is the algebraic number defined in [ExplicitCandidate.lean](lean/ExplicitCandidate.lean). Every lower threshold admits a nonsynchronous local minimum. For convergence from almost every initial condition, [O'Keeffe's dynamical bound](https://arxiv.org/abs/2612.02130) and his construction place the threshold in $[\mu_0,0.717]$. Its exact value remains open.
+On any finite simple graph on $n\ge 2$ vertices, minimum degree at least $\mu_0(n-1)$ forces every local minimum of the homogeneous Kuramoto energy to have equal phases modulo $2\pi$. Here $\mu_0=0.69290770636958636\ldots$ is the algebraic number defined in [ExplicitCandidate.lean](lean/ExplicitCandidate.lean). Every lower threshold admits a nonsynchronous local minimum. The dynamical question concerns convergence from almost every initial condition.
 
 The theorem is [`criticalConnectivity_eq`](lean/Round12Exact.lean). Its [clean verification transcript](evidence/20261213T022449776740Z-fresh/builds/probe0/combined.txt) reports
 
 ```text
 'criticalConnectivity_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+## Dynamical version
+
+The [dynamical proof and verification guide](dynamics/README.md) establish the same threshold and synchronization at the endpoint, conditional on [two general analytic theorems](dynamics/lean/CitedTheorems.lean). Start with the [standalone statement](dynamics/lean/DynamicalChallenge.lean). Run `python3 scripts/verify_dynamics.py --hashes-only` to check both releases or `python3 scripts/verify_dynamics.py --jobs 2` for the full build.
 
 ## Verify from source
 
@@ -35,7 +39,7 @@ The default library is `Round12Exact`. Its sources live in [lean/](lean/). The p
 
 Read [Challenge.lean](Challenge.lean) for the Mathlib-only definitions and statements. [Solution.lean](Solution.lean) proves them using the verified library. The two files are compiled separately. **Comparator does not support this Lean 4.19.0 project.** [scripts/verify.py](scripts/verify.py) checks the Challenge and Solution statements textually through [scripts/integrity.py](scripts/integrity.py). It compares the six theorem headers and checks that the definitions are copied from the verified library. The proofs are checked by Lean. The textual comparison does not provide Comparator's independent statement verification.
 
-See the [verification guide](docs/README.md), [statement audit](docs/STATEMENT_AUDIT.md) and [proof map](docs/PROOF_MAP.md). The [base manifest](MANIFEST.sha256) and [supplement](MANIFEST.phase-b.sha256) cover every tracked file except the supplement itself. The [original release](https://github.com/tch-netizen/kuramoto-critical-connectivity/tree/0f7b7a11c82d91cceb10f426a03019ffa6849dad) uses the Python driver and predates the Lake target.
+See the [verification guide](docs/README.md), [statement audit](docs/STATEMENT_AUDIT.md) and [proof map](docs/PROOF_MAP.md). On main, the static driver reconstructs the pre-extension tree in a temporary directory, taking the original README, workflow and verifier from [the baseline](dynamics/baseline/). The original verifier checks that tree against the unchanged [base manifest](MANIFEST.sha256) and [supplement](MANIFEST.phase-b.sha256). Both entry points also check the current Git inventory and every new or updated file against [the dynamics manifest](MANIFEST.dynamics.sha256), excluding the manifest itself. The pinned static checkouts at 0f7b7a1 and b6dd37e retain their own verifiers. The [original release](https://github.com/tch-netizen/kuramoto-critical-connectivity/tree/0f7b7a11c82d91cceb10f426a03019ffa6849dad) uses the Python driver and predates the Lake target.
 
 ## Attribution
 

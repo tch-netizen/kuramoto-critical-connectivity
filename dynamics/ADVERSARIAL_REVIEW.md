@@ -1,0 +1,58 @@
+# Independent review of the dynamical threshold
+
+14 December 2026. I reviewed the Lean statements, the argument connecting the physical flow to the graph certificates, the two cited results in their published versions, and the local build evidence. I did not run a second compilation.
+
+## Findings by severity
+
+| Severity | Finding |
+| --- | --- |
+| Critical | No false or graph-dependent analytic premise, vacuous endpoint, or unchecked proof substitution was found in the reviewed path. |
+| High if overstated | The Lean theorem is conditional. Two explicit hypotheses remain in [the statement](lean/DynamicalChallenge.lean) and [the proof](lean/Headline.lean). Both have published mathematical support. An unconditional Lean theorem would still require proofs of them or a different argument. |
+| Medium for reproducibility | The dynamical replay loads archived static objects. Their hashes agree with records of the earlier static build. A reader who distrusts those objects or records should rebuild the pinned static source and the dynamics in sequence. The earlier 34-module replay alone cannot establish the headline. |
+| Minor | The endpoint convention requires a two-sided derivative at time zero. This is harmless for forward solutions, as explained below. The real-space theorem does not separately formalize a quotient-torus measure equivalence. |
+
+## Published results versus the two premises
+
+I checked [CitedTheorems.lean](lean/CitedTheorems.lean) against the sources independently of [the premise notes](PREMISES_AUDIT.md). Its imports are analysis modules. Neither proposition mentions a graph, degree, energy landscape classification, measure of a basin, or synchronization. In either proposition, choose orthonormal coordinates on the finite-dimensional real inner product space. This linear isometry preserves the gradient identity, analytic regularity, distances and limits. In dimension zero the inequality is trivial and the nonzero initial condition for secants is impossible.
+
+### Local gradient inequality
+
+Haraux, *Annales Polonici Mathematici* **87** (2005), 165–174, [Theorem 0.2, p. 165, (0.3)](https://www.impan.pl/shop/publication/transaction/download/product/84782#page=1), attributes the result to Łojasiewicz. The constants are “depending on \(a\) in general”. The statement covers a real analytic function at any critical point, without a homogeneity hypothesis. Set the domain to the whole space, the paper's point \(a\) to \(p\), and Lean's triple to \((\theta,1,\eta)\). The paper gives \(0<\theta<1/2\) and includes the boundary of the ball. These imply the required \(0<a<1\) and open-ball estimate.
+
+As a separate check, Feehan, *Geometry & Topology* **23** (2019), 3273–3313, gives [Theorem 1, p. 3277, (1-1)](https://msp.org/gt/2019/23-7/gt-v23-n7-p02-p.pdf#page=5) and [a proof starting on p. 3297](https://msp.org/gt/2019/23-7/gt-v23-n7-p02-p.pdf#page=25). In the real case the differential has dual norm \(\|g(z)\|\). Feehan's exponent \(\theta\in[1/2,1)\) gives precisely the required estimate with \((a,c,r)=(1-\theta,C_0,\sigma_0)\). This also confirms the exponent convention independently.
+
+The use in [Convergence](lean/Convergence.lean) is local to critical points at the limiting energy. [ConvergenceBounds](lean/ConvergenceBounds.lean) obtains a common bound by compactness. [SmoothCompact](lean/SmoothCompact.lean) supplies representatives preserving both energy and gradient norm. [ConvergenceLength](lean/ConvergenceLength.lean) bounds displacement of the original lifted path, including the case of zero energy gap. This avoids assuming that a real lift is bounded merely because the torus is compact.
+
+### Limiting secants
+
+Kurdyka, Mostowski and Parusiński, [*Annals of Mathematics* **152** (2000), 763–792](https://annals.math.princeton.edu/articles/12355), state the ordinary-time limit in [the introduction, p. 763](https://emis.de/ft/50758#page=1). Their [Theorem 7.1, p. 781](https://emis.de/ft/50758#page=19) gives the stronger conclusion “Then \(\tilde x(s)\) is of finite length” for the radial projection of the normalized ascending flow.
+
+Take \(f=V(0)-V\), so \(\nabla f=-g\). A finite-time encounter with any critical point would force the trajectory to be constant by local uniqueness, applied in both directions. The initial and limiting conditions exclude that case. Thus \(W=V(X)-V(0)\) decreases strictly to zero and \(f(X)<0\), as in the paper. On a sufficiently late tail,
+
+\[
+ -(W^a)'=aW^{a-1}\|g(X)\|^2\ \geq\ ac\|g(X)\|.
+\]
+
+Consequently arc length is strictly increasing with a finite endpoint, and reparametrization yields the paper's normalized ascending equation. Finite radial length implies a Cauchy limit on the closed unit sphere. Returning to the original time gives the unit-vector limit required in Lean. There is no assumed rate, isolated critical point, or nondegeneracy. This comparison is a mathematical justification outside Lean. [AnalyticSecants](lean/AnalyticSecants.lean) proves the translation to the actual stationary point and applies the premise there.
+
+## Attempts to break the statement
+
+* **Graph and degree.** The quantified graph is an arbitrary simple undirected graph on \(\mathrm{Fin}\,n\) for every \(n\ge2\). This represents every finite simple graph of those orders up to labelling. The antecedent is \(\tau\le\delta(G)/(n-1)\), with a positive denominator. [DegreeBridge](lean/DegreeBridge.lean) derives connectedness and the closed-degree bound. No regularity or connectivity restriction is hidden in the quantifier. Complete graphs qualify at the endpoint.
+* **Equation and existence.** The velocity sums \(\sin(\theta_j-\theta_i)\) over neighbors of \(i\). [SmoothEnergy](lean/SmoothEnergy.lean) proves the sign of the gradient. [SmoothODE](lean/SmoothODE.lean) and [SmoothField](lean/SmoothField.lean) supply a global flow. [LiftedDynamics](lean/LiftedDynamics.lean) restores the initial mean and proves the full equation. [UniqueDynamics](lean/UniqueDynamics.lean) proves equality on nonnegative times. A classical forward solution with just a right derivative at zero extends to negative times by its tangent line there, satisfying the two-sided derivative convention at zero. No equation is required at negative times.
+* **Measure and quantifier order.** The measure on \(\mathrm{Fin}\,n\to\mathbb R\) is ordinary product Lebesgue measure by Mathlib's [volume_pi](https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/MeasureTheory/Constructions/Pi.lean#L540-L545) and [volume_Icc_pi](https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/MeasureTheory/Measure/Lebesgue/Basic.lean#L204-L206). Each graph gets an almost-everywhere statement. For each good initial vector a solution must exist, and one common real limit \(p\) works for every solution. Only the synchrony of \(p\) is modulo \(2\pi\), via [sync_iff_synchronous](lean/SevenPhysics.lean). This is stronger than convergence of pairwise cosines alone.
+* **Null sets.** [ConeNull](lean/ConeNull.lean) passes the closed constraint on differences to the closure before using sections. [ConeCover](lean/ConeCover.lean) uses countable open subcovers and integer-time preimages, avoiding an uncountable union over ordinary unstable endpoints or secants. [CountSquare](lean/CountSquare.lean) codes the mean-zero square endpoints by finite arrays of integers. Backward Lipschitz maps in [SmoothField](lean/SmoothField.lean) justify the preimages. Surjectivity and Haar disintegration in [PhaseLift](lean/PhaseLift.lean) lift nullity to all phases. The older, stronger assumption of differentiability in initial data in [GraphDichotomy](lean/GraphDichotomy.lean) is bypassed by [graph_sync](lean/AnalyticFlow.lean).
+* **Threshold.** [SevenBasin](lean/SevenBasin.lean) shows that for each proposed threshold strictly below \(\mu_0\) there exists a finite graph meeting that threshold with an open, positive-volume set of nonsynchronous limits. Neither analytic premise is used for this direction. [Headline](lean/Headline.lean) proves that the admissible set equals \([\mu_0,\infty)\) before using its infimum. Vacuous thresholds above 1 do no work at the endpoint. The polynomial cut is independent of the dynamical property. The static theorem `canonicalQ_spec` gives a root strictly between zero and one, and `mu0_bounds` puts the value strictly between 0.6929077063 and 0.6929077064.
+
+## Transport and trust boundary
+
+[FlatInputs](lean/FlatInputs.lean) reuses the historical name `IsLocalMinimum` for the conjunction of stationarity, positive semidefiniteness and failure of fourfold synchrony. The fourfold lemma there is proved by contradiction under that last conjunct. It cannot dispose of the actual square case. [FlatFinish](lean/FlatFinish.lean) opens the non-square contradiction explicitly, derives a strictly positive deficit and covers both sides of \(5/1000\). [SquareBasin](lean/SquareBasin.lean) and [AllSquares](lean/AllSquares.lean) treat the square case separately.
+
+The 313 entries in the transport plan include six supplied names. [FlatTransport](lean/FlatTransport.lean) submits 307 new theorem or definition declarations, with bodies, through `Lean.addDecl`. The extra `weakDeficit` substitution applies throughout copied bodies. Its soundness comes from checking those terms against their types and then using the resulting declarations to prove the explicit `FlatTransfer` goal. The dependency walk itself need not certify semantic equivalence. [FlatRecheck](lean/FlatRecheck.lean) disables asynchronous elaboration and rethrows failures through the transport command. I found no kernel-check bypass. See Lean 4.19.0's [addDecl implementation](https://github.com/leanprover/lean4/blob/v4.19.0/src/Lean/AddDecl.lean) and [kernel-check option](https://github.com/leanprover/lean4/blob/v4.19.0/src/Lean/Environment.lean#L69-L73).
+
+[ChallengeMatch](lean/ChallengeMatch.lean) checks component equality by reflexivity. [DynamicalSolution](lean/DynamicalSolution.lean) supplies the headline theorem directly at the standalone statement type. The printed axiom lists for the transfer roots, both graph arguments, the closed-ray theorem, the endpoint and the solution contain only `propext`, `Classical.choice` and `Quot.sound`. These lists track axioms in the proof term. They cannot discharge the two antecedents.
+
+I recomputed the 1,439 static source and object hashes against the frozen source manifest, the archived fresh build records and the cache manifest. The reconstructed static source Git tree was `e051fdbf2c48d68969b065c6a9087c275005d344`. The static record identifies a successful `Round12Exact` build with zero reused project objects. Hash agreement establishes identity with the recorded files, subject to the integrity of those records.
+
+## Post-compilation check
+
+I independently checked the completed Lean 4.19.0 replay in `logs/replay-sxp9t6uw`. The final `results.json` matched the individual records for all **60 modules**. I recomputed every dynamic source and object SHA-256, the local import lists and dependency keys, including the static manifest digest. All matched. The compiler logs contained **138 axiom reports** with only the three names above and no warnings, errors or `sorryAx`. I checked the explicit two-argument signature in `Headline.log` and the final axiom report for `Dynamics.Challenge.solution` in `DynamicalSolution.log`. This checks the completed replay's consistency and scope. It leaves both published results as explicit mathematical inputs.

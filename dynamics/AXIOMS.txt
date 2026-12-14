@@ -1,0 +1,248 @@
+## Headline.lean
+Dynamics.Quarter.exact_dynamic_threshold (hL : Cited.Lojasiewicz) (hK : Cited.LimitingSecants) :
+  dynamicalThreshold = mu0 ∧ UniversalDynamics mu0
+'Dynamics.Quarter.lowerFamily_mu0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.nonsync_open_basin_mu0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.flatTransfer_mu0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.universalDynamics_iff_mu0_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.exact_dynamic_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## DynamicalSolution.lean
+'Dynamics.Challenge.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## Corollaries.lean
+'Dynamics.Quarter.globalSync_of_closed_degree_mu0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.dynamicalThreshold_eq_static' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## AllSquares.lean
+'Dynamics.Quarter.all_squares_null_of_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## AnalyticFlow.lean
+'Dynamics.Quarter.graph_sync' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## AnalyticOrbit.lean
+'Dynamics.Quarter.graph_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## AnalyticSecants.lean
+'Dynamics.ChartFlow.secants_of_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.graph_secants' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## Attraction.lean
+'Dynamics.ChartFlow.radial_dissipation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.ChartFlow.attraction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.ChartFlow.attraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.ChartFlow.attraction_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## CapGeometry.lean
+'Dynamics.convex_strict_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.exists_convex_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## ChallengeMatch.lean
+'Dynamics.Challenge.statement_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## ConeCover.lean
+'Dynamics.tail_cover_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.endpoint_cover_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.secant_integer_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.secant_cover_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## ConeFlow.lean
+'Dynamics.coneL_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.coneL_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.cone_flow_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.cone_flow_nonpos_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.cone_flow_nonpos_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.cone_exists_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.cone_flow_nonpos_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.cone_nonpos_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.cone_nonpos_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## ConeGap.lean
+'Dynamics.radial_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## ConeNull.lean
+'Dynamics.null_of_transversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.cone_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## Convergence.lean
+'Dynamics.gradient_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## CountSquare.lean
+'Dynamics.Quarter.countable_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## CriticalDynamics.lean
+'Dynamics.Quarter.threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.exact_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## DegreeBridge.lean
+'Dynamics.Quarter.connected_of_closed_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.density_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## FlatFinish.lean
+'Dynamics.Quarter.flatTransfer_mu0' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## FlatInputs.lean
+'Dynamics.Inputs.of_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Inputs.not_fourfold_synchronous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Inputs.localMinimum_vertex_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Inputs.localMinimum_hessian_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Inputs.PhaseSymmetries.localMinimum_rotate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Inputs.Round12.Projective.localMinimum_phase_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Inputs.QuarterSupport.synchronous_of_fourfold_synchronous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+## FlatRecheck.lean
+Transport plan processed 313 declarations.
+'Dynamics.Flat.Round12.Quartic.closed_fourth_lower90' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Flat.Round12.orderNormSq_cap6929' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Flat.Round12.Current.region_of_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Flat.Round12.Current.Region.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Flat.Round12.Current.Region.refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Flat.Round12.SectorTrial.Represents.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Flat.Round12.SmallArc.small_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Flat.Round12.SmallArc.all_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## GlobalDynamics.lean
+'Dynamics.Quarter.bad_limits_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.sync_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## GraphDichotomy.lean
+'Dynamics.Quarter.sync_of_flat_only_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.not_sync_of_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## GroundedAttractor.lean
+'Dynamics.Quarter.grounded_horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.positive_nonsync_basin' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## InverseNull.lean
+'Dynamics.null_preimage_of_left_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.nullPullbacks_of_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.nullPullbacks_of_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.nullPullbacks_of_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## KernelBasin.lean
+'Dynamics.ChartFlow.kernel_basin_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## LiftedDynamics.lean
+'Dynamics.Quarter.liftFlow_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.liftFlow_ode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.liftFlow_sync_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.full_phase_solution_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## LimitStationary.lean
+'Dynamics.ChartFlow.stationary_of_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## LocalBasin.lean
+'Dynamics.local_basin_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## MeanZero.lean
+'Dynamics.Quarter.inner_torqueField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.realizes_of_torque' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.realizes_of_torqueField' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## PhaseLift.lean
+'Dynamics.Quarter.centreMap_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.phase_lift_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## QuarterBridge.lean
+'Dynamics.Quarter.Realizes.kernel_basin_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## QuarterDerivatives.lean
+'Dynamics.Quarter.energy_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.first_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.second_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.first_eq_zero_of_torque_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.sum_torque' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.dissipation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## QuarterNeutral.lean
+'Dynamics.Quarter.neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.square_of_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## QuarterTilt.lean
+'Dynamics.Quarter.negative_in_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## Recenter.lean
+'Dynamics.ChartFlow.atPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.ChartFlow.nullPullbacks_atPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.ChartFlow.null_atPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## Reflector.lean
+'Dynamics.nonpos_form_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.exists_reflector' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## SevenBasin.lean
+'Dynamics.Quarter.nonsync_open_basin_mu0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.not_universalDynamics_lt_mu0' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## SevenLower.lean
+'Dynamics.Quarter.lowerFamily_mu0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.lower_open_basin_mu0' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## SevenPhysics.lean
+'Dynamics.Quarter.second_eq_hessianForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.sync_iff_synchronous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.stationary_iff_force' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## SevenWitness.lean
+'KuramotoCore.RationalTemplate.encoded_stationary_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KuramotoCore.RationalTemplate.strict_of_full_template' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## ShiftBasin.lean
+'Dynamics.shift_chord_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.shift_basin_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.ordinary_trap_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## ShiftCover.lean
+'Dynamics.ChartFlow.unstable_basin_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.ChartFlow.fast_basin_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## ShiftGap.lean
+'Dynamics.uniform_shift_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.exists_shift_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## SmoothCompact.lean
+'Dynamics.Quarter.compact_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## SmoothEnergy.lean
+'Dynamics.Quarter.potential_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.potential_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.field_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.field_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.field_symmH' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## SmoothField.lean
+'Dynamics.Quarter.field_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.graph_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.graph_flow_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.graph_flow_ode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.graph_flow_pullbacks' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## SmoothODE.lean
+'Dynamics.exists_global_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.global_time_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.negative_time_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## SmoothTime.lean
+'Dynamics.Quarter.graph_velocity_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.graph_flow_smooth_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## SquareBasin.lean
+'Dynamics.ChartFlow.degenerate_basin_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.Realizes.square_basin_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## SquareForm.lean
+'Dynamics.SquareForm.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.SquareForm.negative_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## StableDecay.lean
+'Dynamics.secant_velocity_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.secant_dissipation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.decay_of_dissipation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.stable_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## UniqueDynamics.lean
+'Dynamics.Quarter.torque_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.solution_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.Quarter.all_phase_solutions_ae' depends on axioms: [propext, Classical.choice, Quot.sound]

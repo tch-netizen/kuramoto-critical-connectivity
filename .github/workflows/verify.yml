@@ -2,6 +2,7 @@ name: Verify the Kuramoto threshold
 on:
   workflow_dispatch:
   push:
+    branches: [main]
 permissions:
   contents: read
 
@@ -14,7 +15,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Check both SHA-256 manifests and scan the Lean sources
+      - name: Check static and dynamical manifests and scan the Lean sources
         run: python3 scripts/verify.py --hashes-only
       - name: Install Lean and check the pinned Mathlib cache
         run: bash scripts/ci-setup.sh
@@ -52,7 +53,7 @@ jobs:
         with:
           name: mathlib-archives
           path: .lake/mathlib-cache/
-      - name: Check both SHA-256 manifests and scan the Lean sources
+      - name: Check static and dynamical manifests and scan the Lean sources
         run: python3 scripts/verify.py --hashes-only
       - name: Install Lean and check the pinned Mathlib cache
         run: bash scripts/ci-setup.sh
@@ -85,7 +86,7 @@ jobs:
         with:
           name: mathlib-archives
           path: .lake/mathlib-cache/
-      - name: Check both SHA-256 manifests and scan the Lean sources
+      - name: Check static and dynamical manifests and scan the Lean sources
         run: python3 scripts/verify.py --hashes-only
       - name: Install Lean and check the pinned Mathlib cache
         run: bash scripts/ci-setup.sh
@@ -118,7 +119,7 @@ jobs:
         with:
           name: mathlib-archives
           path: .lake/mathlib-cache/
-      - name: Check both SHA-256 manifests and scan the Lean sources
+      - name: Check static and dynamical manifests and scan the Lean sources
         run: python3 scripts/verify.py --hashes-only
       - name: Install Lean and check the pinned Mathlib cache
         run: bash scripts/ci-setup.sh
@@ -151,7 +152,7 @@ jobs:
         with:
           name: mathlib-archives
           path: .lake/mathlib-cache/
-      - name: Check both SHA-256 manifests and scan the Lean sources
+      - name: Check static and dynamical manifests and scan the Lean sources
         run: python3 scripts/verify.py --hashes-only
       - name: Install Lean and check the pinned Mathlib cache
         run: bash scripts/ci-setup.sh
@@ -184,7 +185,7 @@ jobs:
         with:
           name: mathlib-archives
           path: .lake/mathlib-cache/
-      - name: Check both SHA-256 manifests and scan the Lean sources
+      - name: Check static and dynamical manifests and scan the Lean sources
         run: python3 scripts/verify.py --hashes-only
       - name: Install Lean and check the pinned Mathlib cache
         run: bash scripts/ci-setup.sh
@@ -217,7 +218,7 @@ jobs:
         with:
           name: mathlib-archives
           path: .lake/mathlib-cache/
-      - name: Check both SHA-256 manifests and scan the Lean sources
+      - name: Check static and dynamical manifests and scan the Lean sources
         run: python3 scripts/verify.py --hashes-only
       - name: Install Lean and check the pinned Mathlib cache
         run: bash scripts/ci-setup.sh
@@ -250,7 +251,7 @@ jobs:
         with:
           name: mathlib-archives
           path: .lake/mathlib-cache/
-      - name: Check both SHA-256 manifests and scan the Lean sources
+      - name: Check static and dynamical manifests and scan the Lean sources
         run: python3 scripts/verify.py --hashes-only
       - name: Install Lean and check the pinned Mathlib cache
         run: bash scripts/ci-setup.sh
@@ -269,3 +270,82 @@ jobs:
         run: python3 scripts/verify.py --stage 8 --jobs 2 --checker "$RUNNER_TEMP/checker/.lake/build/bin/lean4checker"
       - name: Record the checked statement
         run: cat .lake/verification/probe.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Share all static proof objects with the dynamical stages
+        uses: actions/upload-artifact@v7
+        with:
+          name: checked-8
+          path: .lake/verification/objects/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 2
+          compression-level: 3
+
+  dynamics-build:
+    name: Compile all 60 dynamical modules
+    needs: part8
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check all digests and reject forbidden declarations
+        run: python3 scripts/verify_dynamics.py --hashes-only
+      - name: Restore this run's Mathlib dependency archives
+        uses: actions/download-artifact@v8
+        with:
+          name: mathlib-archives
+          path: .lake/mathlib-cache/
+      - name: Install Lean and check the pinned Mathlib cache
+        run: bash scripts/ci-setup.sh
+      - name: Restore this run's static proof objects
+        uses: actions/download-artifact@v8
+        with:
+          name: checked-8
+          path: .lake/verification/objects/
+
+      - name: Compile the full dynamical development in a fresh directory
+        run: python3 scripts/verify_dynamics.py --stage build --jobs 2
+      - name: Share checked dynamical objects
+        uses: actions/upload-artifact@v7
+        with:
+          name: checked-dynamics
+          path: .lake/dynamics/objects/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 2
+          compression-level: 3
+
+  dynamics-probe:
+    name: Verify the dynamical statement and five axiom lists
+    needs: dynamics-build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check all digests and reject forbidden declarations
+        run: python3 scripts/verify_dynamics.py --hashes-only
+      - name: Restore this run's Mathlib dependency archives
+        uses: actions/download-artifact@v8
+        with:
+          name: mathlib-archives
+          path: .lake/mathlib-cache/
+      - name: Install Lean and check the pinned Mathlib cache
+        run: bash scripts/ci-setup.sh
+      - name: Restore this run's static proof objects
+        uses: actions/download-artifact@v8
+        with:
+          name: checked-8
+          path: .lake/verification/objects/
+
+      - name: Restore this run's checked dynamical objects
+        uses: actions/download-artifact@v8
+        with:
+          name: checked-dynamics
+          path: .lake/dynamics/objects/
+      - name: Check exact types and axioms in a fresh Lean process
+        run: python3 scripts/verify_dynamics.py --stage probe
+      - name: Record all five checked results
+        run: cat .lake/dynamics/probe.txt >> "$GITHUB_STEP_SUMMARY"
