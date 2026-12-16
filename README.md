@@ -1,10 +1,12 @@
-# The exact critical connectivity for local minima of the Kuramoto energy
+# Critical connectivity of Kuramoto networks
 
 [![Verify the Kuramoto threshold](https://github.com/tch-netizen/kuramoto-critical-connectivity/actions/workflows/verify.yml/badge.svg)](https://github.com/tch-netizen/kuramoto-critical-connectivity/actions/workflows/verify.yml)
 
-On any finite simple graph on $n\ge 2$ vertices, minimum degree at least $\mu_0(n-1)$ forces every local minimum of the homogeneous Kuramoto energy to have equal phases modulo $2\pi$. Here $\mu_0=0.69290770636958636\ldots$ is the algebraic number defined in [ExplicitCandidate.lean](lean/ExplicitCandidate.lean). Every lower threshold admits a nonsynchronous local minimum. The dynamical question concerns convergence from almost every initial condition.
+Ting-Chun Huang's merged paper, *A formally verified proof of the critical connectivity of Kuramoto networks*, covers both the static and dynamical results. Part I determines the threshold for every local minimum of the Kuramoto energy to be synchronous. Part II proves that the threshold for almost-everywhere synchronization has the same value.
 
-The theorem is [`criticalConnectivity_eq`](lean/Round12Exact.lean). Its [clean verification transcript](evidence/20261213T022449776740Z-fresh/builds/probe0/combined.txt) reports
+On any finite simple graph on $n\ge 2$ vertices, minimum degree at least $\mu_0(n-1)$ forces every local minimum of the homogeneous Kuramoto energy to have equal phases modulo $2\pi$. Here $\mu_0=0.69290770636958636\ldots$ is the algebraic number defined in [ExplicitCandidate.lean](lean/ExplicitCandidate.lean). Every lower threshold admits a nonsynchronous local minimum.
+
+The static theorem is [`criticalConnectivity_eq`](lean/Round12Exact.lean). Its [clean verification transcript](evidence/20261213T022449776740Z-fresh/builds/probe0/combined.txt) reports
 
 ```text
 'criticalConnectivity_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -12,7 +14,7 @@ The theorem is [`criticalConnectivity_eq`](lean/Round12Exact.lean). Its [clean v
 
 ## Dynamical version
 
-Kevin P. O'Keeffe placed the dynamical threshold in $[\mu_0,0.717]$ in [arXiv:2612.02130](https://arxiv.org/abs/2612.02130). The [dynamical proof](dynamics/README.md) establishes that the threshold equals $\mu_0$ and that almost every initial condition synchronizes at $\mu_0$ itself, conditional on [two general analytic theorems](dynamics/lean/CitedTheorems.lean).
+The [dynamical proof](dynamics/README.md) establishes that the threshold equals $\mu_0$ and that almost every initial condition synchronizes at $\mu_0$ itself, conditional on [two general analytic theorems](dynamics/lean/CitedTheorems.lean).
 
 Start with the [standalone statement](dynamics/lean/DynamicalChallenge.lean). Run `python3 scripts/verify_dynamics.py --hashes-only` to check both releases or `python3 scripts/verify_dynamics.py --jobs 2` for the full build.
 
@@ -45,4 +47,10 @@ See the [verification guide](docs/README.md), [statement audit](docs/STATEMENT_A
 
 ## Attribution
 
-The critical connectivity question has a long history, including work by [Kassabov, Strogatz and Townsend](https://arxiv.org/abs/2105.11406) and [Lepsveridze and Zhang](https://arxiv.org/abs/2608.20010). Kevin P. O'Keeffe introduced the seven-cluster lower-bound construction and the proposed algebraic value. See [Beyond 11/16](https://arxiv.org/abs/2610.21271) and [Below 3/4](https://arxiv.org/abs/2611.40684). OpenAI Codex autonomously generated the proof and Lean code under the direction of Ting-Chun Huang. See [CITATION.cff](CITATION.cff) and the [Apache 2.0 license](LICENSE).
+The critical connectivity question has a long history, including work by [Kassabov, Strogatz and Townsend](https://arxiv.org/abs/2105.11406) and [Lepsveridze and Zhang](https://arxiv.org/abs/2608.20010).
+
+Kevin P. O'Keeffe introduced the seven-cluster construction and proposed the algebraic value $\mu_0$ in [arXiv:2610.21271](https://arxiv.org/abs/2610.21271). He proved the upper bound $0.717$ for the static threshold in [arXiv:2611.40684](https://arxiv.org/abs/2611.40684) and placed the dynamical threshold in $[\mu_0,0.717]$ in [arXiv:2612.02130](https://arxiv.org/abs/2612.02130).
+
+In *The critical connectivity of Kuramoto networks is 0.6929077...* (Starling Research Institute, 2026, arXiv identifier pending), O'Keeffe used a different method to prove independently that both thresholds equal $\mu_0$.
+
+OpenAI Codex autonomously generated the proof and Lean code under the direction of Ting-Chun Huang. See [CITATION.cff](CITATION.cff) and the [Apache 2.0 license](LICENSE).

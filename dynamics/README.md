@@ -15,7 +15,11 @@ For every $\tau<\mu_0$, [SevenBasin.lean](lean/SevenBasin.lean) gives a graph wi
 
 ## Relation to prior work
 
-Kevin P. O'Keeffe introduced the seven-cluster construction approaching $\mu_0$ in [arXiv:2610.21271](https://arxiv.org/abs/2610.21271). He obtained the upper bound $0.717$ for local minima in [arXiv:2611.40684](https://arxiv.org/abs/2611.40684) and for almost-everywhere synchronization in [arXiv:2612.02130](https://arxiv.org/abs/2612.02130). In the dynamical proof at $0.717$, each corner of a degenerate square saddle is connected. After removing common rotation, O'Keeffe analyzes three independent corner shifts on a center manifold. At $\mu_0$, a corner can split into several connected components, giving additional neutral directions. We test the third variation in every neutral direction and compare nearby trajectories. This proves that the nonsynchronous square equilibria together have a basin of measure zero on any connected graph.
+Kevin P. O'Keeffe introduced the seven-cluster construction approaching $\mu_0$ in [arXiv:2610.21271](https://arxiv.org/abs/2610.21271). He proved the upper bound $0.717$ for local minima in [arXiv:2611.40684](https://arxiv.org/abs/2611.40684) and for almost-everywhere synchronization in [arXiv:2612.02130](https://arxiv.org/abs/2612.02130).
+
+At $0.717$, O'Keeffe reduced the analysis of degenerate square saddles to three relative corner shifts. At $\mu_0$, a corner can split into several connected components. After removing common rotation, we test the third variation in every neutral direction and compare trajectories. This proves that the nonsynchronous square equilibria together attract a set of measure zero on any connected graph.
+
+In *The critical connectivity of Kuramoto networks is 0.6929077...* (Starling Research Institute, 2026, arXiv identifier pending), O'Keeffe used a different method to prove independently that both thresholds equal $\mu_0$.
 
 ## What the proof uses
 
