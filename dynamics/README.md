@@ -4,7 +4,7 @@ Lean 4 proof that the dynamical critical connectivity equals mu0, and that Lebes
 
 ## Statement
 
-Start with [DynamicalChallenge.lean](lean/DynamicalChallenge.lean). This one-page statement defines the equation, synchronization, the threshold and the algebraic constant $\mu_0 = 0.69290770636958636\ldots$. For every finite simple graph with $n\ge 2$ vertices and minimum degree $\delta(G)\ge\mu_0(n-1)$, the following holds for Lebesgue-almost every initial phase vector $\theta$ in the full space $\mathbb R^n$.
+Part II of [Huang's paper](https://arxiv.org/abs/2612.29420) gives the dynamical argument. Start with [DynamicalChallenge.lean](lean/DynamicalChallenge.lean). This one-page statement defines the equation, synchronization, the threshold and the algebraic constant $\mu_0 = 0.69290770636958636\ldots$. For every finite simple graph with $n\ge 2$ vertices and minimum degree $\delta(G)\ge\mu_0(n-1)$, the following holds for Lebesgue-almost every initial phase vector $\theta$ in the full space $\mathbb R^n$.
 
 * A classical forward solution from $\theta$ exists.
 * All forward solutions from that same $\theta$ converge in $\mathbb R^n$ to a common vector $p$. Its coordinates agree modulo $2\pi$.
@@ -19,7 +19,7 @@ Kevin P. O'Keeffe introduced the seven-cluster construction approaching $\mu_0$ 
 
 At $0.717$, O'Keeffe reduced the analysis of degenerate square saddles to three relative corner shifts. At $\mu_0$, a corner can split into several connected components. After removing common rotation, we test the third variation in every neutral direction and compare trajectories. This proves that the nonsynchronous square equilibria together attract a set of measure zero on any connected graph.
 
-In *The critical connectivity of Kuramoto networks is 0.6929077...* (Starling Research Institute, 2026, arXiv identifier pending), O'Keeffe used a different method to prove independently that both thresholds equal $\mu_0$.
+O'Keeffe independently proved both thresholds equal $\mu_0$ by a different method in [*The critical connectivity of Kuramoto networks is 0.6929077...*](https://arxiv.org/abs/2612.25900) (Starling Research Institute, 2026, arXiv:2612.25900).
 
 ## What the proof uses
 
